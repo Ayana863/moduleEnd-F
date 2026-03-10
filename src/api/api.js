@@ -1,12 +1,10 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://moduleend-assignment.onrender.com"
+  baseURL: "https://moduleend-assignment.onrender.com/api"
 });
 
-// Add token automatically
 API.interceptors.request.use((req) => {
-
   const token = localStorage.getItem("token");
 
   if (token) {
@@ -14,7 +12,6 @@ API.interceptors.request.use((req) => {
   }
 
   return req;
-
 });
 
 export default API;
